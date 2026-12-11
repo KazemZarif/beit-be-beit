@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beit-be-beit-v2';
+const CACHE_NAME = 'beit-be-beit-v3';
 const APP_FILES = ['./', './index.html'];
 
 self.addEventListener('install', event => {
