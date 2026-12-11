@@ -23,10 +23,21 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const match = html.match(/<script>([\s\S]*?)<\/script>/);
+          if (!match) throw new Error('Inline app script not found');
+          fs.writeFileSync('/tmp/beit-app.js', match[1]);
+          NODE
+          node --check /tmp/beit-app.js
+          node --check sw.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare static site
-        run: mkdir -p _site && cp index.html _site/index.html
+        run: mkdir -p _site && cp index.html sw.js _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
