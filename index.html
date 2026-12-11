@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e9">
+  <title>بیت‌به‌بیت | دفتر شعر و یادگیری</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+    :root{--paper:#f6f2e9;--card:#fffdf8;--ink:#272c28;--muted:#77796f;--green:#315b4b;--green-dark:#234538;--line:#e8e2d7;--gold:#c39752;--rose:#b66e63;--shadow:0 12px 36px #3432260d;--radius:22px}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh} button,input{font:inherit} button{cursor:pointer} .shell{max-width:1100px;margin:auto;padding:24px 28px 100px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:2px 0 28px}.brand{display:flex;gap:13px;align-items:center}.brand-mark{height:46px;width:46px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 7px 16px #315b4b30}.brand h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.5px}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.header-actions{display:flex;gap:9px}.icon-button{border:1px solid var(--line);background:var(--card);color:var(--ink);width:42px;height:42px;border-radius:14px;font-size:18px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}.eyebrow{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.1px}.hero h2{font-size:clamp(27px,4vw,38px);line-height:1.35;margin:7px 0 5px;letter-spacing:-1px}.hero p{color:var(--muted);font-size:14px;margin:0}.date-chip{border:1px solid var(--line);background:#fbf8f1;border-radius:100px;padding:9px 14px;font-size:12px;color:var(--muted);white-space:nowrap}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px 18px;box-shadow:var(--shadow)}.stat strong{font-size:25px;display:block;color:var(--green);line-height:1.2}.stat span{font-size:12px;color:var(--muted);display:block;margin-top:5px}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr);gap:18px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.study-panel{padding:24px;min-height:430px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}.section-head h3{margin:0;font-size:17px}.subtle{color:var(--muted);font-size:12px}.progress-line{height:5px;border-radius:9px;background:#eeece4;margin:0 0 24px;overflow:hidden}.progress-line i{height:100%;display:block;width:0;background:var(--gold);border-radius:9px;transition:width .3s}.review-card{min-height:250px;border:1px solid #ede8dc;background:linear-gradient(140deg,#fffdf8,#fbf8f0);border-radius:19px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative;overflow:hidden}.review-card:before{content:'❞';position:absolute;top:-23px;left:16px;font-size:100px;line-height:1;color:#eee8db}.poet-label{font-size:12px;color:var(--green);font-weight:700;position:relative}.poem-title{font-size:13px;color:var(--muted);margin-top:3px;position:relative}.prompt-label{font-size:11px;color:var(--muted);margin:24px 0 7px;position:relative}.verse{font-size:clamp(19px,3vw,26px);font-weight:600;line-height:2.05;position:relative}.answer{font-size:clamp(18px,2.7vw,23px);line-height:2;color:var(--green);margin-top:2px;min-height:44px;position:relative}.answer.hidden{filter:blur(7px);user-select:none}.answer-hint{font-size:11px;color:#929187;margin-top:5px;position:relative}.card-actions{display:flex;justify-content:center;gap:10px;margin-top:18px}.btn{border:0;border-radius:13px;padding:11px 17px;font-weight:700;font-size:13px;transition:transform .15s,background .15s}.btn:active{transform:scale(.98)}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:var(--green-dark)}.btn-secondary{background:#edf2ed;color:var(--green)}.btn-quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}.review-actions{display:none;gap:10px;justify-content:center;margin-top:14px}.review-actions.show{display:flex}.review-actions .btn{min-width:140px}.again{background:#f8ece8;color:#9b5146}.remember{background:#e9f1e9;color:var(--green)}
+    .side-panel{padding:20px}.side-panel h3{margin:0 0 14px;font-size:15px}.streak{background:#f3f4eb;border-radius:17px;padding:15px;margin-bottom:18px;display:flex;align-items:center;gap:13px}.streak-icon{height:42px;width:42px;border-radius:14px;display:grid;place-items:center;background:#e5eadc;font-size:21px}.streak strong{display:block;font-size:15px}.streak span{display:block;color:var(--muted);font-size:11px;margin-top:2px}.interest-list{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 15px}.tag{font-size:11px;color:#596459;background:#f1f0e8;border:1px solid #eae7dc;border-radius:99px;padding:5px 10px}.wide{width:100%;margin-top:8px}.tip{font-size:11px;line-height:1.8;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+    .below{margin-top:21px}.tabs{display:flex;gap:7px;border-bottom:1px solid var(--line);padding:0 2px;margin-bottom:13px}.tab{border:0;background:transparent;padding:11px 14px;color:var(--muted);font-size:13px;border-bottom:2px solid transparent}.tab.active{color:var(--green);border-bottom-color:var(--green);font-weight:700}.library-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.poem-row{border:1px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.poem-row h4{font-size:13px;margin:0}.poem-row p{font-size:11px;color:var(--muted);margin:3px 0 0}.box-label{font-size:10px;color:var(--green);background:#edf2ed;border-radius:9px;padding:5px 8px;white-space:nowrap}.empty{text-align:center;padding:38px 18px;color:var(--muted);font-size:13px;line-height:1.9}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#26382f;color:white;border-radius:14px;padding:11px 16px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:10;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 25px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .overlay{position:fixed;inset:0;background:#1d2922a6;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.overlay.open{display:flex}.dialog{background:var(--card);border-radius:25px;padding:26px;width:min(560px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 70px #0003}.dialog h2{margin:0 0 5px;font-size:23px}.dialog .intro{margin:0 0 21px;color:var(--muted);font-size:13px;line-height:1.8}.form-group{margin:18px 0}.form-group label{font-size:13px;font-weight:700;display:block;margin-bottom:9px}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{border:1px solid var(--line);border-radius:99px;padding:8px 13px;background:#fffdf8;color:#5c6159;font-size:12px;user-select:none;cursor:pointer}.choice.selected{background:#e8f0e9;border-color:#bfd1c2;color:var(--green);font-weight:700}.dialog-footer{display:flex;gap:9px;margin-top:23px}.dialog-footer .btn{flex:1}.source-note{font-size:10px;line-height:1.8;color:var(--muted);margin:13px 0 0}.spinner{width:15px;height:15px;border:2px solid #ffffff80;border-top-color:#fff;border-radius:50%;display:inline-block;vertical-align:middle;animation:spin .8s linear infinite;margin-left:7px}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:760px){.shell{padding:18px 16px 96px}.content-grid{grid-template-columns:1fr}.side-panel{order:2}.study-panel{padding:18px;min-height:400px}.hero{align-items:flex-start}.hero h2{font-size:27px}.date-chip{display:none}.stats{gap:8px}.stat{padding:14px 12px}.stat strong{font-size:22px}.stat span{font-size:10px}.library-list{grid-template-columns:1fr}.header-actions .icon-button:last-child{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="brand-mark">ب</div><div><h1>بیت‌به‌بیت</h1><p>دفتر شعر و یادگیری</p></div></div>
+      <div class="header-actions"><button class="icon-button" id="settingsBtn" aria-label="تنظیم سلیقه">☷</button><button class="icon-button" id="addBtn" aria-label="افزودن شعر">＋</button></div>
+    </header>
+    <section class="hero"><div><span class="eyebrow">یادگیری آرام، ماندگار</span><h2>سلام، وقتِ شعر است.</h2><p>چند دقیقه با بیت‌هایی که دوست داری؛ همین کافی‌ست.</p></div><div class="date-chip" id="todayDate"></div></section>
+    <section class="stats" aria-label="آمار یادگیری"><div class="stat"><strong id="dueCount">۰</strong><span>بیت برای مرور امروز</span></div><div class="stat"><strong id="learnedCount">۰</strong><span>بیت در جعبه‌های یادگیری</span></div><div class="stat"><strong id="poemCount">۰</strong><span>شعر در دفتر تو</span></div></section>
+    <div class="content-grid">
+      <main class="panel study-panel">
+        <div class="section-head"><div><h3 id="studyHeading">مرور امروز</h3><div class="subtle" id="studySub">یک بیت در هر نوبت</div></div><span class="subtle" id="cardPosition"></span></div>
+        <div class="progress-line"><i id="sessionProgress"></i></div>
+        <div id="studyContent"></div>
+      </main>
+      <aside class="panel side-panel">
+        <h3>مسیر شعرخوانی تو</h3>
+        <div class="streak"><div class="streak-icon">✦</div><div><strong id="pathTitle">از کجا شروع کنیم؟</strong><span id="pathSub">سلیقه‌ات را بگو تا پیشنهادها نزدیک‌تر شوند.</span></div></div>
+        <div class="subtle">شاعرانی که دوست داری</div><div class="interest-list" id="poetTags"></div>
+        <div class="subtle">حال‌وهوای دلخواه</div><div class="interest-list" id="interestTags"></div>
+        <button class="btn btn-secondary wide" id="sideAddBtn">پیشنهاد شعر تازه <span>↗</span></button>
+        <div class="tip">برنامه‌ریزی مرور با فاصله‌های بیشتر، از روش جعبهٔ لایتنر الهام گرفته است؛ شعرها همیشه می‌توانند با سلیقهٔ تو عوض شوند.</div>
+      </aside>
+    </div>
+    <section class="panel below" id="libraryPanel">
+      <div class="tabs"><button class="tab active" data-tab="library">دفتر شعر</button><button class="tab" data-tab="progress">پیشرفت</button></div>
+      <div id="libraryContent" style="padding:0 16px 16px"></div>
+    </section>
+    <footer class="source-note" style="text-align:center;margin:22px 0 0">متن شعرها از <a href="https://ganjoor.net" target="_blank" rel="noopener">گنجور</a> دریافت می‌شود. حق نشر و تصحیح بعضی متن‌ها ممکن است متفاوت باشد؛ برای هر شعر به منبع اصلی مراجعه کن.</footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="overlay" id="setupOverlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog">
+      <h2 id="dialogTitle">دفتر شعر تو از کجا شروع شود؟</h2>
+      <p class="intro">چند انتخاب کوچک کمک می‌کند شعرهایی پیدا کنیم که بیشتر به دلت می‌نشینند. هر وقت خواستی می‌توانی سلیقه‌ات را تغییر بدهی.</p>
+      <div class="form-group"><label>کدام شاعرها را بیشتر دوست داری؟</label><div class="choices" id="poetChoices"></div></div>
+      <div class="form-group"><label>چه حال‌وهوایی را دنبال می‌کنی؟</label><div class="choices" id="moodChoices"></div></div>
+      <div class="form-group"><label>اندازهٔ شعرها برای یادگیری</label><div class="choices" id="lengthChoices"></div></div>
+      <div class="dialog-footer"><button class="btn btn-primary" id="saveSetup">شروع شعرخوانی</button><button class="btn btn-quiet" id="cancelSetup" style="display:none">انصراف</button></div>
+      <p class="source-note">با شروع، چند شعر از گنجور برایت جست‌وجو می‌شود. اگر دسترسی به منبع برقرار نباشد، نمونه‌های کوتاه آفلاین در دسترس‌اند.</p>
+    </div>
+  </div>
+<script>
+(() => {
+  'use strict';
+  const API = 'https://api.ganjoor.net';
+  const STORAGE_KEY = 'beit-be-beit-v1';
+  const POET_OPTIONS = ['حافظ','سعدی','خیام','مولانا','فردوسی','عطار','نظامی'];
+  const MOOD_OPTIONS = ['عاشقانه','عارفانه','حکمت و زندگی','طبیعت','میهنی و حماسی','امید و آرامش'];
+  const LENGTH_OPTIONS = [{label:'کوتاه',value:'short'},{label:'متوسط',value:'medium'},{label:'بلند',value:'long'}];
+  const FALLBACK_POEMS = [
+    {id:'offline-saadi',title:'بنی‌آدم',poet:'سعدی',fullUrl:'/saadi/golestan/bani-adam',couplets:[['بنی‌آدم اعضای یک پیکرند','که در آفرینش ز یک گوهرند'],['چو عضوی به درد آورد روزگار','دگر عضوها را نماند قرار']]},
+    {id:'offline-khayyam',title:'رباعی',poet:'خیام',fullUrl:'/khayyam/robaei',couplets:[['ابر آمد و باز بر سر سبزه گریست','بی بادهٔ گلرنگ نمی‌باید زیست'],['این سبزه که امروز تماشاگه ماست','تا سبزهٔ خاک ما تماشاگه کیست']]},
+    {id:'offline-hafez',title:'غزل',poet:'حافظ',fullUrl:'/hafez/ghazal/sh1',couplets:[['یوسف گمگشته بازآید به کنعان، غم مخور','کلبهٔ احزان شود روزی گلستان، غم مخور']]},
+    {id:'offline-mowlana',title:'مثنوی معنوی',poet:'مولانا',fullUrl:'/moulavi/masnavi',couplets:[['بشنو از نی چون حکایت می‌کند','از جدایی‌ها شکایت می‌کند']]}
+  ];
+  let state = loadState();
+  let poetsFromApi = [];
+  let currentQueue = [];
+  let currentCard = null;
+  let revealed = false;
+  let sessionDone = 0;
+  let activeTab = 'library';
+  let toastTimer;
+  const $ = id => document.getElementById(id);
+  const fa = n => new Intl.NumberFormat('fa-IR').format(n);
+  const today = () => new Date().toISOString().slice(0,10);
+  const safeText = value => String(value ?? '').replace(/<[^>]*>/g,'').trim();
+  function loadState(){
+    try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if(saved && Array.isArray(saved.cards)) return saved; } catch(e){}
+    return {cards:[], preferences:null, createdAt:Date.now()};
+  }
+  function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
+  function toast(message){ const el=$('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),3200); }
+  async function fetchJSON(url, options={}){
+    const controller = new AbortController(); const timer=setTimeout(()=>controller.abort(),12000);
+    try { const response=await fetch(url,{...options,signal:controller.signal,headers:{'Accept':'application/json',...(options.headers||{})}}); if(!response.ok) throw new Error('HTTP '+response.status); return await response.json(); }
+    finally { clearTimeout(timer); }
+  }
+  function todayText(){ $('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(new Date()); }
+  function dueCards(){ const now=Date.now(); return state.cards.filter(c=>!c.suspended && (c.dueAt||0)<=now); }
+  function render(){
+    const due=dueCards(); const learned=state.cards.filter(c=>(c.box||0)>0).length; const poemIds=new Set(state.cards.map(c=>c.poemKey));
+    $('dueCount').textContent=fa(due.length); $('learnedCount').textContent=fa(learned); $('poemCount').textContent=fa(poemIds.size);
+    const prefs=state.preferences;
+    $('pathTitle').textContent=prefs ? 'پیشنهادها بر پایهٔ سلیقهٔ تو' : 'از کجا شروع کنیم؟';
+    $('pathSub').textContent=prefs ? 'هر زمان خواستی، شاعرها و حال‌وهوا را عوض کن.' : 'سلیقه‌ات را بگو تا پیشنهادها نزدیک‌تر شوند.';
+    $('poetTags').innerHTML=(prefs?.poets||[]).map(x=>`<span class="tag">${escapeHtml(x)}</span>`).join('') || '<span class="subtle">هنوز انتخابی نداری</span>';
+    $('interestTags').innerHTML=(prefs?.moods||[]).map(x=>`<span class="tag">${escapeHtml(x)}</span>`).join('') || '<span class="subtle">هنوز انتخابی نداری</span>';
+    if(currentCard && state.cards.some(c=>c.id===currentCard.id)) renderStudy(); else { currentCard=null; currentQueue=dueCards().sort((a,b)=>(a.dueAt||0)-(b.dueAt||0)); renderStudy(); }
+    renderLibrary();
+  }
+  function renderStudy(){
+    const content=$('studyContent');
+    if(currentCard && state.cards.some(c=>c.id===currentCard.id)){
+      const c=currentCard;
+      $('studyHeading').textContent='وقتِ به‌خاطرسپاری'; $('studySub').textContent=`جعبهٔ ${fa((c.box||0)+1)} · یک بیت در هر نوبت`;
+      $('cardPosition').textContent=`${fa(sessionDone)} مرورشده`;
+      const wordPair=Array.isArray(c.couplet)?c.couplet:['',''];
+      content.innerHTML=`<div class="review-card"><div class="poet-label">${escapeHtml(c.poet||'شاعر ایرانی')}</div><div class="poem-title">${escapeHtml(c.title||'')}</div><div class="prompt-label">مصراع دوم را از حفظ به یاد بیاور</div><div class="verse">${escapeHtml(wordPair[0]||'')}</div><div class="answer ${revealed?'':'hidden'}" id="answerLine">${escapeHtml(wordPair[1]||'')}</div><div class="answer-hint">${revealed?'مصراع را به یاد آوردی؟':'اول تلاش کن، بعد پاسخ را ببین'}</div></div>${revealed?`<div class="review-actions show"><button class="btn again" id="againBtn">نیاز به مرور دوباره</button><button class="btn remember" id="rememberBtn">به‌یادم بود</button></div>`:`<div class="card-actions"><button class="btn btn-primary" id="revealBtn">نمایش پاسخ</button><button class="btn btn-quiet" id="skipBtn">بعداً</button></div>`}`;
+      $('sessionProgress').style.width=`${Math.min(100,sessionDone/Math.max(sessionDone+currentQueue.length,1)*100)}%`;
+      $('revealBtn')?.addEventListener('click',()=>{revealed=true;renderStudy()}); $('skipBtn')?.addEventListener('click',skipCard); $('againBtn')?.addEventListener('click',()=>grade(false)); $('rememberBtn')?.addEventListener('click',()=>grade(true));
+      return;
+    }
+    $('studyHeading').textContent=dueCards().length?'مرور امروز':'آمادهٔ یک شعر تازه؟'; $('studySub').textContent=dueCards().length?'بیت‌های برنامه‌ریزی‌شده منتظر تو هستند.':'دفترت را با شعرهایی که دوست داری پُر کن.'; $('cardPosition').textContent=''; $('sessionProgress').style.width=sessionDone?'100%':'0%';
+    if(!state.preferences){content.innerHTML='<div class="empty"><b>مسیر شعرخوانی‌ات را بچین</b>شاعرها و حال‌وهوای دلخواهت را انتخاب کن تا نخستین پیشنهادها را پیدا کنیم.<br><button class="btn btn-primary" id="startSetup" style="margin-top:12px">انتخاب سلیقه</button></div>'; $('startSetup')?.addEventListener('click',openSetup);}
+    else if(!state.cards.length){content.innerHTML='<div class="empty"><b>دفترت هنوز خالی‌ست</b>برای شروع، یک شعر متناسب با سلیقه‌ات پیدا می‌کنیم.<br><button class="btn btn-primary" id="firstPoem" style="margin-top:12px">پیشنهاد شعر</button></div>'; $('firstPoem')?.addEventListener('click',()=>addRecommendedPoem(true));}
+    else {content.innerHTML=`<div class="empty"><b>آفرین، مرور امروز تمام شد.</b>یادآوری بعدی طبق فاصلهٔ لایتنر زمان‌بندی می‌شود. دوست داری شعر تازه‌ای پیدا کنیم؟<br><button class="btn btn-secondary" id="morePoem" style="margin-top:12px">پیدا کردن شعر تازه</button></div>`; $('morePoem')?.addEventListener('click',()=>addRecommendedPoem(true));}
+  }
+  function renderLibrary(){
+    const root=$('libraryContent');
+    if(activeTab==='progress'){
+      const boxes=[0,1,2,3,4].map(i=>state.cards.filter(c=>(c.box||0)===i).length);
+      root.innerHTML=`<div style="padding:4px 0 10px"><div class="subtle" style="margin-bottom:12px">توزیع بیت‌ها در جعبه‌های مرور</div><div class="library-list">${boxes.map((n,i)=>`<div class="poem-row"><div><h4>جعبهٔ ${fa(i+1)}</h4><p>${i===0?'مرور روزانه':`فاصلهٔ یادآوری: ${fa([0,1,3,7,14][i])} روز`}</p></div><span class="box-label">${fa(n)} بیت</span></div>`).join('')}</div><p class="source-note">روش مرور: درست به‌یاد آوردی؟ بیت به جعبهٔ بعدی می‌رود. اگر سخت بود، به مرور نزدیک‌تر برمی‌گردد.</p></div>`; return;
+    }
+    const groups=new Map(); state.cards.forEach(c=>{if(!groups.has(c.poemKey)) groups.set(c.poemKey,{title:c.title,poet:c.poet,url:c.sourceUrl,count:0,due:0}); const g=groups.get(c.poemKey);g.count++;if((c.dueAt||0)<=Date.now())g.due++;});
+    if(!groups.size){root.innerHTML='<div class="empty"><b>هنوز شعری در دفتر نیست</b>با یک پیشنهاد شروع کن؛ بیت‌هایت اینجا جمع می‌شوند.</div>';return;}
+    root.innerHTML=`<div class="library-list">${Array.from(groups.entries()).map(([key,g])=>`<div class="poem-row"><div><h4>${escapeHtml(g.title||'شعر')}</h4><p>${escapeHtml(g.poet||'')} · ${fa(g.count)} بیت · ${g.due?`${fa(g.due)} مرور`: 'همه در نوبت‌های بعدی'}</p></div>${g.url?`<a class="box-label" href="${escapeAttr(g.url)}" target="_blank" rel="noopener">منبع ↗</a>`:'<span class="box-label">در دفتر</span>'}</div>`).join('')}</div>`;
+  }
+  function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function escapeAttr(s){return escapeHtml(s).replace(/`/g,'&#96;');}
+  function skipCard(){ if(!currentCard)return; currentQueue.push(currentCard); currentCard=null; revealed=false; setNextCard(); }
+  function setNextCard(){currentCard=currentQueue.shift()||null;revealed=false;renderStudy();}
+  function grade(remembered){
+    if(!currentCard)return;
+    const card=state.cards.find(c=>c.id===currentCard.id); if(!card)return;
+    if(remembered){card.box=Math.min(4,(card.box||0)+1);const days=[0,1,3,7,14][card.box];card.dueAt=Date.now()+days*86400000;card.lastReviewed=Date.now();}
+    else {card.box=0;card.dueAt=Date.now()+10*60*1000;card.lastReviewed=Date.now();}
+    sessionDone++;currentCard=null;revealed=false;save();setNextCard();
+  }
+  function buildChoices(containerId,values,selected,kind){
+    const el=$(containerId); el.innerHTML=values.map(item=>{const label=typeof item==='string'?item:item.label;const value=typeof item==='string'?item:item.value;return `<button type="button" class="choice ${(selected||[]).includes(value)?'selected':''}" data-kind="${kind}" data-value="${escapeAttr(value)}">${escapeHtml(label)}</button>`}).join('');
+    el.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>btn.classList.toggle('selected')));
+  }
+  function openSetup(){
+    const p=state.preferences||{poets:['حافظ','سعدی','خیام'],moods:['عاشقانه','عارفانه'],length:'short'};
+    buildChoices('poetChoices',POET_OPTIONS,p.poets,'poet');buildChoices('moodChoices',MOOD_OPTIONS,p.moods,'mood');buildChoices('lengthChoices',LENGTH_OPTIONS,[p.length||'short'],'length');
+    // Length is a single-select group.
+    $('lengthChoices').querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{$('lengthChoices').querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}));
+    $('cancelSetup').style.display=state.preferences?'block':'none';$('setupOverlay').classList.add('open');
+  }
+  function closeSetup(){$('setupOverlay').classList.remove('open');}
+  function saveSetup(){
+    const selected=id=>Array.from($(id).querySelectorAll('.choice.selected')).map(x=>x.dataset.value);
+    const poets=selected('poetChoices'),moods=selected('moodChoices'),length=selected('lengthChoices')[0]||'short';
+    if(!poets.length){toast('دست‌کم یک شاعر را انتخاب کن.');return;} if(!moods.length){toast('یک حال‌وهوا را هم انتخاب کن.');return;}
+    const wasSetup=!state.preferences;state.preferences={poets,moods,length};closeSetup();save();toast('سلیقه‌ات ذخیره شد.');if(wasSetup&&!state.cards.length)addRecommendedPoem(false);
+  }
+  function addPoemToDeck(poem){
+    const couplets=poem.couplets||[];if(!couplets.length)return 0;
+    const key=String(poem.id||poem.fullUrl||poem.title);
+    if(state.cards.some(c=>c.poemKey===key))return 0;
+    const max=state.preferences?.length==='short'?6:state.preferences?.length==='medium'?12:24;
+    const selected=couplets.slice(0,max); const url=poem.fullUrl?.startsWith('http')?poem.fullUrl:`https://ganjoor.net${poem.fullUrl||''}`;
+    selected.forEach((pair,index)=>state.cards.push({id:`${key}-${index}`,poemKey:key,poet:poem.poet||poem.fullTitle?.split('»')[0]?.trim()||'شاعر ایرانی',title:poem.title||poem.fullTitle||'شعر',couplet:pair,sourceUrl:url,box:0,dueAt:Date.now(),addedAt:Date.now()}));
+    return selected.length;
+  }
+  function normalizePoem(raw){
+    if(!raw||typeof raw!=='object')return null;
+    const base=raw.poem||raw.item||raw.result||raw;
+    const fullUrl=base.fullUrl||base.url||base.poemUrl||base.href;
+    const verses=base.verses||base.Verses;
+    let couplets=[];
+    if(Array.isArray(verses)){
+      const pairs=new Map(); verses.forEach(v=>{const idx=v.coupletIndex??v.CoupletIndex??Math.floor((v.vOrder??v.VOrder??0)/2);const text=safeText(v.text??v.Text);if(!text)return;if(!pairs.has(idx))pairs.set(idx,['','']);const pos=v.versePosition??v.Position??v.position;const side=String(pos).toLowerCase();const slot=side==='left'||side==='1'||side==='2'?1:side==='right'||side==='0'?0:((v.vOrder??v.VOrder??0)%2);if(!pairs.get(idx)[slot])pairs.get(idx)[slot]=text;});
+      couplets=Array.from(pairs.values()).filter(p=>p[0]||p[1]);
+    }
+    if(!couplets.length){const plain=base.plainText||base.PlainText||'';if(plain){const lines=String(plain).split(/\r?\n/).map(s=>safeText(s)).filter(Boolean);for(let i=0;i<lines.length;i+=2)couplets.push([lines[i]||'',lines[i+1]||'']);}}
+    if(!couplets.length)return null;
+    return {id:base.id||base.Id,title:base.title||base.Title||base.fullTitle||base.FullTitle||'شعر',fullTitle:base.fullTitle||base.FullTitle,fullUrl,poet:base.poet?.name||base.Poet?.Name||base.fullTitle?.split('»')[0]?.trim(),couplets};
+  }
+  function walkObjects(root,visit,seen=new Set()){
+    if(!root||typeof root!=='object'||seen.has(root))return;seen.add(root);visit(root);if(Array.isArray(root)){root.forEach(x=>walkObjects(x,visit,seen));}else Object.values(root).forEach(x=>walkObjects(x,visit,seen));
+  }
+  function extractPoemCandidates(payload){
+    const found=[];walkObjects(payload,obj=>{const candidate=obj.poem||obj;if((candidate.fullUrl||candidate.url||candidate.poemUrl)&& (candidate.title||candidate.fullTitle||candidate.id||candidate.poemId))found.push(candidate);});
+    const unique=new Map();found.forEach(c=>{const u=c.fullUrl||c.url||c.poemUrl;if(u)unique.set(u,c);});return Array.from(unique.values());
+  }
+  async function getFullPoem(candidate){
+    const rawUrl=candidate.fullUrl||candidate.url||candidate.poemUrl||candidate.href;if(!rawUrl)return normalizePoem(candidate);
+    const path=String(rawUrl).startsWith('http')?new URL(rawUrl).pathname:rawUrl;
+    try{const data=await fetchJSON(`${API}/api/ganjoor/poem?url=${encodeURIComponent(path)}`);return normalizePoem(data)||normalizePoem(candidate);}catch(e){return normalizePoem(candidate);}
+  }
+  function interestQuery(){const p=state.preferences;return `شعر فارسی ${p?.length==='short'?'کوتاه و مناسب حفظ کردن':''} از ${p?.poets?.join(' و ')||'شاعران کلاسیک'} با حال و هوای ${p?.moods?.join('، ')||'زیبا و دلنشین'}`;}
+  async function semanticCandidates(){
+    const query=interestQuery();
+    for(const host of [API,'https://ganjgah.ir']){
+      try{const data=await fetchJSON(`${host}/api/ganjoor/search/semantic`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,topK:15})});const list=extractPoemCandidates(data);if(list.length)return list;}catch(e){}
+    }
+    return [];
+  }
+  async function fetchPoets(){
+    if(poetsFromApi.length)return poetsFromApi;
+    try{const data=await fetchJSON(`${API}/api/ganjoor/poets`);poetsFromApi=Array.isArray(data)?data:data.poets||[];return poetsFromApi;}catch(e){return [];}
+  }
+  function choosePoet(records,name){const aliases={'مولانا':['مولانا','مولوی','mowlavi','moulavi','molavi'],'فردوسی':['فردوسی','ferdowsi','ferdousi'],'حافظ':['حافظ','hafez'],'سعدی':['سعدی','saadi'],'خیام':['خیام','khayyam'],'عطار':['عطار','attar'],'نظامی':['نظامی','nezami']};const terms=aliases[name]||[name];return records.find(p=>terms.some(t=>`${p.name||''} ${p.nickname||''} ${p.fullUrl||''}`.toLowerCase().includes(t.toLowerCase())));}
+  function collectCategories(tree){const items=[];walkObjects(tree,obj=>{const url=obj.fullUrl||obj.FullUrl;const title=obj.title||obj.Title;if(url&&title&&String(url).startsWith('/')&& !/\/sh\d+|\/\d+$/.test(url))items.push({url,title,depth:String(url).split('/').filter(Boolean).length});});const unique=new Map();items.forEach(x=>unique.set(x.url,x));return Array.from(unique.values());}
+  function categoryScore(cat,moods){const t=`${cat.title} ${cat.url}`.toLowerCase();let score=0;if(/غزل|رباعی|مثنوی|قصیده|قطعه|دوبیتی/.test(t))score+=3;if(/رباعی|غزل/.test(t))score+=2;if(moods?.some(m=>m==='میهنی و حماسی')&&/شاهنامه|حماسی/.test(t))score+=4;return score;}
+  async function categoryCandidates(){
+    const records=await fetchPoets();const prefs=state.preferences;const list=[];
+    for(const name of (prefs?.poets||[]).slice(0,3)){
+      const poet=choosePoet(records,name);if(!poet)continue;
+      const id=poet.id||poet.Id; let tree;
+      try{tree=await fetchJSON(`${API}/api/ganjoor/poet/${encodeURIComponent(id)}`);}catch(e){try{tree=await fetchJSON(`${API}/api/ganjoor/poet?url=${encodeURIComponent(poet.fullUrl||poet.FullUrl)}`);}catch(err){continue;}}
+      const cats=collectCategories(tree).sort((a,b)=>categoryScore(b,prefs?.moods)-categoryScore(a,prefs?.moods));
+      for(const cat of cats.slice(0,5)){
+        try{const data=await fetchJSON(`${API}/api/ganjoor/cat?url=${encodeURIComponent(cat.url)}&poems=true`);const poems=data.poems||data.Poems||[];for(const p of poems.slice(0,40)){const path=p.fullUrl||p.FullUrl||`${cat.url}/${p.urlSlug||p.UrlSlug||''}`;if(path.endsWith('/'))continue;list.push({...p,fullUrl:path,categoryTitle:cat.title});}}catch(e){}
+        if(list.length>12)break;
+      }
+      if(list.length>12)break;
+    }
+    return list;
+  }
+  function matchesSelectedPoet(poem){const prefs=state.preferences?.poets||[];if(!poem.poet)return true;return prefs.some(n=>poem.poet.includes(n)||n.includes(poem.poet));}
+  async function findRecommendedPoem(){
+    const candidates=await semanticCandidates();
+    const unseen=candidates.filter(c=>!state.cards.some(card=>card.poemKey===String(c.id||c.Id||c.fullUrl||c.url)));
+    for(const item of unseen){const poem=await getFullPoem(item);if(poem?.couplets?.length)return poem;}
+    const cats=await categoryCandidates();
+    const sorted=cats.sort(()=>Math.random()-.5);
+    for(const item of sorted){const poem=await getFullPoem(item);if(!poem?.couplets?.length)continue;const key=String(poem.id||poem.fullUrl||poem.title);if(state.cards.some(c=>c.poemKey===key))continue;if(matchesSelectedPoet(poem))return poem;}
+    return null;
+  }
+  function fallbackPoem(){
+    const prefs=state.preferences;const favorite=(prefs?.poets||[]);const pool=FALLBACK_POEMS.filter(p=>favorite.some(n=>n===p.poet)||!favorite.length);const unseen=pool.find(p=>!state.cards.some(c=>c.poemKey===String(p.id)));return unseen||FALLBACK_POEMS.find(p=>!state.cards.some(c=>c.poemKey===String(p.id)))||null;
+  }
+  async function addRecommendedPoem(showToast=true){
+    const button=$('sideAddBtn');button.disabled=true;button.innerHTML='<span class="spinner"></span>در حال جست‌وجو';
+    try{
+      let poem=await findRecommendedPoem();let offline=false;
+      if(!poem){poem=fallbackPoem();offline=!!poem;}
+      if(!poem){toast('شعر تازه‌ای پیدا نشد؛ بعداً دوباره تلاش کن.');return;}
+      const added=addPoemToDeck(poem);
+      if(!added){toast('این شعر از قبل در دفترت هست.');return;}
+      save();
+      if(showToast)toast(offline?'ارتباط برقرار نشد؛ یک نمونهٔ آفلاین به دفترت اضافه شد.':`«${poem.title}» به دفترت اضافه شد.`);
+      if(offline)toast('نمونهٔ کوتاه آفلاین اضافه شد؛ برای دریافت متن‌های کامل، اتصال اینترنت را بررسی کن.');
+      if(!currentCard){currentQueue=dueCards().sort((a,b)=>(a.dueAt||0)-(b.dueAt||0));setNextCard();}
+    }catch(error){const poem=fallbackPoem();if(poem&&addPoemToDeck(poem)){save();toast('اتصال به گنجور برقرار نشد؛ نمونهٔ آفلاین اضافه شد.');}else toast('جست‌وجو انجام نشد؛ اتصال اینترنت را بررسی کن.');}
+    finally{button.disabled=false;button.innerHTML='پیشنهاد شعر تازه <span>↗</span>';}
+  }
+  function setupTabs(){document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));activeTab=btn.dataset.tab;renderLibrary();}));}
+  $('settingsBtn').addEventListener('click',openSetup);$('addBtn').addEventListener('click',()=>addRecommendedPoem(true));$('sideAddBtn').addEventListener('click',()=>addRecommendedPoem(true));$('saveSetup').addEventListener('click',saveSetup);$('cancelSetup').addEventListener('click',closeSetup);$('setupOverlay').addEventListener('click',e=>{if(e.target===$('setupOverlay')&&state.preferences)closeSetup();});
+  todayText();setupTabs();render();if(!state.preferences)openSetup();else if(dueCards().length){currentQueue=dueCards().sort((a,b)=>(a.dueAt||0)-(b.dueAt||0));setNextCard();}
+})();
+</script>
+</body>
+</html>
