@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beit-be-beit-v14';
+const CACHE_NAME = 'beit-be-beit-v15';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './app-icon.svg', './favicon.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
