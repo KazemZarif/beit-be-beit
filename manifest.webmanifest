@@ -1,0 +1,19 @@
+{
+  "name": "بیت‌به‌بیت | دفتر شعر و یادگیری",
+  "short_name": "بیت‌به‌بیت",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2e9",
+  "theme_color": "#315b4b",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
