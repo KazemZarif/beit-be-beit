@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beit-be-beit-v6';
+const CACHE_NAME = 'beit-be-beit-v7';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './app-icon.svg', './assets/santur-concertino.mp3'];
 
 self.addEventListener('install', event => {
