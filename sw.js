@@ -1,5 +1,5 @@
-const CACHE_NAME = 'beit-be-beit-v7';
-const APP_FILES = ['./', './index.html', './manifest.webmanifest', './app-icon.svg', './assets/santur-concertino.mp3'];
+const CACHE_NAME = 'beit-be-beit-v10';
+const APP_FILES = ['./', './index.html', './manifest.webmanifest', './app-icon.svg', './favicon.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
@@ -14,10 +14,9 @@ self.addEventListener('fetch', event => {
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
 
-  const audioUrl = new URL('./assets/santur-concertino.mp3', self.location).href;
-  if (requestUrl.href === audioUrl) {
+  if (requestUrl.pathname.endsWith('.mp3')) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache => {
-      const audio = await cache.match(audioUrl);
+      const audio = await cache.match(requestUrl.href);
       if (!audio) return fetch(event.request);
       const range = event.request.headers.get('range');
       if (!range) return audio;

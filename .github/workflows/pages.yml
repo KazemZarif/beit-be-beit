@@ -37,7 +37,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare static site
-        run: mkdir -p _site/assets && cp index.html sw.js manifest.webmanifest app-icon.svg _site/ && cp assets/santur-concertino.mp3 _site/assets/
+        run: mkdir -p _site/assets/music && cp index.html sw.js manifest.webmanifest app-icon.svg favicon.png apple-touch-icon.png _site/ && cp assets/santur-concertino.mp3 _site/assets/ && cp assets/music/*.mp3 _site/assets/music/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
